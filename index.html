@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Surat Al-Qari'ah - MI Tahfidz Al Asyhar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D936C;
+            --primary-light: #E9F6F0;
+            --secondary: #F4B41A;
+            --secondary-light: #FDF6E3;
+            --dark: #1A5D3A;
+            --light: #FFFFFF;
+            --text: #333333;
+            --text-light: #666666;
+            --accent: #E74C3C;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            direction: rtl;
+            line-height: 2.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--light);
+            padding: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text h1 {
+            color: var(--light);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            background-color: #e0a412;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(244, 180, 26, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Surah Section */
+        .surah-container {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+            transition: var(--transition);
+            animation: fadeIn 1s ease;
+        }
+
+        .surah-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .surah-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed var(--primary-light);
+            padding-bottom: 20px;
+        }
+
+        .surah-header h3 {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .surah-verse {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: var(--primary-light);
+            border-radius: var(--radius);
+            border-right: 5px solid var(--primary);
+            animation: slideInRight 0.8s ease;
+        }
+
+        .verse-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .verse-number {
+            background-color: var(--primary);
+            color: var(--light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .translation {
+            font-style: italic;
+            color: var(--text-light);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ddd;
+            width: 100%;
+        }
+
+        /* Amal Saleh Section */
+        .amal-saleh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .amal-card {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .amal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .amal-icon {
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+            font-size: 2.5rem;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .amal-content {
+            padding: 25px;
+        }
+
+        .amal-content h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Tujuan Pembelajaran */
+        .tujuan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .tujuan-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .tujuan-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .tujuan-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(45, 147, 108, 0.1);
+        }
+
+        .tujuan-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Kegiatan Pembelajaran */
+        .kegiatan-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .kegiatan-timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        .timeline-content {
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        /* Profile Pelajar */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .profile-item {
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .profile-item:hover {
+            transform: translateY(-8px);
+            background-color: var(--primary-light);
+        }
+
+        .profile-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Asesmen Section */
+        .asesmen-container {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+        }
+
+        .asesmen-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .asesmen-item {
+            padding: 25px;
+            border-radius: var(--radius);
+            background-color: var(--primary-light);
+        }
+
+        .asesmen-item h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 8px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from { 
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from { 
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from { 
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .kegiatan-timeline:before {
+                left: 30px;
+            }
+
+            .timeline-item, .timeline-item:nth-child(even) {
+                flex-direction: row;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+
+            .timeline-icon {
+                left: 30px;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .surah-container {
+                padding: 25px;
+            }
+
+            .amal-saleh-grid, .tujuan-grid, .profile-grid, .asesmen-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-book-quran"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MI Tahfidz Al Asyhar</h1>
+                        <p>Pembelajaran Surat Al-Qari'ah - Kelas IV</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#surah"><i class="fas fa-quran"></i> Surat Al-Qari'ah</a></li>
+                        <li><a href="#tujuan"><i class="fas fa-bullseye"></i> Tujuan Pembelajaran</a></li>
+                        <li><a href="#amal"><i class="fas fa-hands-helping"></i> Amal Saleh</a></li>
+                        <li><a href="#kegiatan"><i class="fas fa-tasks"></i> Kegiatan</a></li>
+                        <li><a href="#asesmen"><i class="fas fa-clipboard-check"></i> Asesmen</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Belajar Surat Al-Qari'ah</h1>
+            <p>Memahami makna Hari Kiamat dan pentingnya amal saleh dalam kehidupan sehari-hari. Website pembelajaran interaktif untuk siswa kelas IV MI Tahfidz Al Asyhar.</p>
+            <a href="#surah" class="cta-button">Mulai Belajar <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <!-- Surah Al-Qari'ah Section -->
+    <section id="surah">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-quran"></i> Surat Al-Qari'ah</h2>
+                <p>Surat ke-101 dalam Al-Qur'an yang menjelaskan tentang hari kiamat</p>
+            </div>
+            
+            <div class="surah-container">
+                <div class="surah-header">
+                    <h3>سورة القارعة</h3>
+                    <p>Surat Al-Qari'ah - Hari Kiamat</p>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">1</div>
+                        <div class="arabic">الْقَارِعَةُ</div>
+                        <div class="translation">Hari Kiamat</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">2</div>
+                        <div class="arabic">مَا الْقَارِعَةُ</div>
+                        <div class="translation">Apakah hari Kiamat itu?</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">3</div>
+                        <div class="arabic">وَمَا أَدْرَاكَ مَا الْقَارِعَةُ</div>
+                        <div class="translation">Dan tahukah kamu apakah hari Kiamat itu?</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">4</div>
+                        <div class="arabic">يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ</div>
+                        <div class="translation">Pada hari itu manusia seperti anai-anai yang bertebaran</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">5</div>
+                        <div class="arabic">وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ</div>
+                        <div class="translation">Dan gunung-gunung seperti bulu yang dihambur-hamburkan</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">6</div>
+                        <div class="arabic">فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ</div>
+                        <div class="translation">Maka adapun orang yang berat timbangan (kebaikan)nya</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">7</div>
+                        <div class="arabic">فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ</div>
+                        <div class="translation">Maka dia berada dalam kehidupan yang memuaskan</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">8</div>
+                        <div class="arabic">وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ</div>
+                        <div class="translation">Dan adapun orang yang ringan timbangan (kebaikan)nya</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">9</div>
+                        <div class="arabic">فَأُمُّهُ هَاوِيَةٌ</div>
+                        <div class="translation">Maka tempat kembalinya adalah neraka Hawiyah</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">10</div>
+                        <div class="arabic">وَمَا أَدْرَاكَ مَا هِيَهْ</div>
+                        <div class="translation">Dan tahukah kamu apakah neraka Hawiyah itu?</div>
+                    </div>
+                </div>
+                
+                <div class="surah-verse">
+                    <div class="verse-content">
+                        <div class="verse-number">11</div>
+                        <div class="arabic">نَارٌ حَامِيَةٌ</div>
+                        <div class="translation">(Yaitu) api yang sangat panas</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pemahaman-container" style="background-color: var(--primary-light); padding: 30px; border-radius: var(--radius); margin-top: 40px;">
+                <h3 style="color: var(--primary); margin-bottom: 20px; text-align: center;"><i class="fas fa-lightbulb"></i> Pemahaman Bermakna</h3>
+                <p style="font-size: 1.2rem; text-align: center; line-height: 1.8;">Hari kiamat pasti terjadi. Amal baik dan buruk manusia akan ditimbang oleh Allah Swt., sehingga setiap muslim harus memperbanyak amal saleh dan menjauhi perbuatan dosa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tujuan Pembelajaran -->
+    <section id="tujuan" style="background-color: var(--primary-light);">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-bullseye"></i> Tujuan Pembelajaran</h2>
+                <p>Setelah mengikuti pembelajaran, peserta didik mampu:</p>
+            </div>
+            
+            <div class="tujuan-grid">
+                <div class="tujuan-card">
+                    <div class="tujuan-number">1</div>
+                    <div class="tujuan-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h4>Membaca dengan Tartil</h4>
+                    <p>Membaca Surat Al-Qāri'ah dengan tartil dan benar sesuai kaidah tajwid</p>
+                </div>
+                
+                <div class="tujuan-card">
+                    <div class="tujuan-number">2</div>
+                    <div class="tujuan-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Menghafal dengan Lancar</h4>
+                    <p>Menghafal Surat Al-Qāri'ah dengan lancar tanpa banyak kesalahan</p>
+                </div>
+                
+                <div class="tujuan-card">
+                    <div class="tujuan-number">3</div>
+                    <div class="tujuan-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h4>Memahami Makna</h4>
+                    <p>Menjelaskan makna kosakata penting dalam Surat Al-Qāri'ah</p>
+                </div>
+                
+                <div class="tujuan-card">
+                    <div class="tujuan-number">4</div>
+                    <div class="tujuan-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h4>Menyimpulkan Kandungan</h4>
+                    <p>Menyimpulkan kandungan utama Surat Al-Qāri'ah</p>
+                </div>
+                
+                <div class="tujuan-card">
+                    <div class="tujuan-number">5</div>
+                    <div class="tujuan-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Mengaitkan dengan Perilaku</h4>
+                    <p>Mengaitkan pesan Surat Al-Qāri'ah dengan perilaku sehari-hari</p>
+                </div>
+            </div>
+            
+            <!-- Profile Pelajar Pancasila -->
+            <div style="margin-top: 80px;">
+                <div class="section-title">
+                    <h2><i class="fas fa-user-graduate"></i> Profil Pelajar Pancasila & Rahmatan Lil Alamin</h2>
+                </div>
+                
+                <div class="profile-grid">
+                    <div class="profile-item">
+                        <div class="profile-icon">
+                            <i class="fas fa-pray"></i>
+                        </div>
+                        <h4>Beriman & Bertakwa</h4>
+                        <p>Beriman, bertakwa kepada Allah Swt., dan berakhlak mulia</p>
+                    </div>
+                    
+                    <div class="profile-item">
+                        <div class="profile-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>Bernalar Kritis</h4>
+                        <p>Mampu menganalisis informasi dan mengambil keputusan</p>
+                    </div>
+                    
+                    <div class="profile-item">
+                        <div class="profile-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4>Kreatif</h4>
+                        <p>Menghasilkan karya orisinal dan pemecahan masalah baru</p>
+                    </div>
+                    
+                    <div class="profile-item">
+                        <div class="profile-icon">
+                            <i class="fas fa-people-carry"></i>
+                        </div>
+                        <h4>Gotong Royong</h4>
+                        <p>Bekerja sama dengan orang lain untuk tujuan bersama</p>
+                    </div>
+                    
+                    <div class="profile-item">
+                        <div class="profile-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h4>Bertanggung Jawab</h4>
+                        <p>Melaksanakan tugas dan kewajiban dengan sungguh-sungguh</p>
+                    </div>
+                    
+                    <div class="profile-item">
+                        <div class="profile-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Cinta Kebaikan</h4>
+                        <p>Cinta kebaikan dan keselamatan umat manusia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amal Saleh Section -->
+    <section id="amal">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-hands-helping"></i> Contoh Amal Saleh</h2>
+                <p>Amal saleh adalah perbuatan baik yang bernilai ibadah. Mencakup seluruh perbuatan baik yang dilakukan untuk diri sendiri, keluarga, dan lingkungan sekitar[citation:1].</p>
+            </div>
+            
+            <div class="amal-saleh-grid">
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Shalat Berjamaah</h4>
+                        <p>Nilai shalat semakin tinggi jika dikerjakan secara berjamaah[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-book-quran"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Membaca Al-Quran</h4>
+                        <p>Al-Quran akan datang di hari kiamat untuk memberikan syafaat kepada pembacanya[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-praying-hands"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Berdzikir</h4>
+                        <p>Selalu mengingat Allah dengan membaca kalimat tasbih, tahmid, dan istighfar[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Membantu Orang Tua</h4>
+                        <p>Berbakti dengan membantu meringankan beban orang tua termasuk amal saleh[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Silaturahmi</h4>
+                        <p>Menyambung silaturahmi dapat memperpanjang umur dan membuka pintu rezeki[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Belajar & Menambah Wawasan</h4>
+                        <p>Menuntut ilmu adalah kewajiban bagi setiap muslim dan muslimah[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-comment-medical"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Berkata yang Baik</h4>
+                        <p>Nabi Muhammad bersabda: "Barangsiapa beriman kepada Allah dan hari akhir, hendaklah dia berkata yang baik atau diam"[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-hands-wash"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Memuliakan Tamu</h4>
+                        <p>"Barang siapa beriman kepada Allah SWT dan hari akhir, maka hendaklah ia memuliakan tamunya"[citation:1].</p>
+                    </div>
+                </div>
+                
+                <div class="amal-card">
+                    <div class="amal-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <div class="amal-content">
+                        <h4>Bersedekah</h4>
+                        <p>Menyisihkan harta untuk membantu orang yang membutuhkan dengan pahala yang besar[citation:1].</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background-color: var(--secondary-light); padding: 30px; border-radius: var(--radius); margin-top: 50px; border-left: 5px solid var(--secondary);">
+                <h3 style="color: var(--dark); margin-bottom: 15px;"><i class="fas fa-quote-left"></i> Makna Amal Saleh</h3>
+                <p style="font-size: 1.1rem;">Amal saleh mencakup seluruh ajaran moral dan spiritual Islam, termasuk hukum perilaku individu dan sosial. Amal saleh adalah kehidupan dan sumber kematangan serta peningkatan manusia. Melalui amal saleh saja manusia dapat mencapai tahap perkembangan tertinggi yang diinginkannya[citation:2].</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kegiatan Pembelajaran -->
+    <section id="kegiatan" style="background-color: #f5f9ff;">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-tasks"></i> Kegiatan Pembelajaran</h2>
+                <p>Pembelajaran menggunakan pendekatan <strong>Deep Learning</strong> dan model <strong>Project Based Learning (PBL)</strong></p>
+            </div>
+            
+            <div class="kegiatan-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">1</div>
+                    <div class="timeline-content">
+                        <h4>Pembukaan (10 Menit)</h4>
+                        <p>Guru memberi salam dan doa, apersepsi tentang hari kiamat, menyampaikan tujuan pembelajaran.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">2</div>
+                    <div class="timeline-content">
+                        <h4>Orientasi Masalah</h4>
+                        <p>Guru menampilkan video/cerita tentang hari kiamat untuk memunculkan rasa ingin tahu siswa.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">3</div>
+                    <div class="timeline-content">
+                        <h4>Perumusan Masalah</h4>
+                        <p>Peserta didik mendiskusikan makna peristiwa hari kiamat dalam kelompok kecil.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">4</div>
+                    <div class="timeline-content">
+                        <h4>Perencanaan Proyek</h4>
+                        <p>Kelompok membuat proyek "Timbangan Amal" (poster/tabel amal baik dan buruk).</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">5</div>
+                    <div class="timeline-content">
+                        <h4>Pelaksanaan Proyek</h4>
+                        <p>Membaca dan menghafal Surat Al-Qāri'ah, menuliskan pesan ayat dalam proyek, diskusi kelompok.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">6</div>
+                    <div class="timeline-content">
+                        <h4>Presentasi Hasil Proyek</h4>
+                        <p>Kelompok mempresentasikan hasil proyek "Timbangan Amal" di depan kelas.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">7</div>
+                    <div class="timeline-content">
+                        <h4>Refleksi & Evaluasi</h4>
+                        <p>Peserta didik menyampaikan pelajaran yang didapat dari kegiatan pembelajaran.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">8</div>
+                    <div class="timeline-content">
+                        <h4>Penutup (15 Menit)</h4>
+                        <p>Menyimpulkan pembelajaran, refleksi peserta didik, dan doa penutup.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <div style="display: inline-block; background-color: var(--light); padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 600px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-question-circle"></i> Pertanyaan Pemantik</h3>
+                    <ul style="text-align: left; list-style-position: inside; font-size: 1.1rem;">
+                        <li style="margin-bottom: 10px;">Apa yang akan terjadi jika hari kiamat datang?</li>
+                        <li style="margin-bottom: 10px;">Mengapa amal perbuatan manusia harus ditimbang?</li>
+                        <li>Bagaimana cara kita mempersiapkan diri menghadapi hari kiamat?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asesmen & Penilaian -->
+    <section id="asesmen">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-clipboard-check"></i> Asesmen & Penilaian</h2>
+                <p>Penilaian pencapaian tujuan pembelajaran dilakukan melalui berbagai pendekatan</p>
+            </div>
+            
+            <div class="asesmen-container">
+                <div class="asesmen-grid">
+                    <div class="asesmen-item">
+                        <h4><i class="fas fa-comments"></i> Pengetahuan</h4>
+                        <p>Tes lisan dan tertulis tentang isi Surat Al-Qāri'ah, makna kosakata, dan kandungannya.</p>
+                    </div>
+                    
+                    <div class="asesmen-item">
+                        <h4><i class="fas fa-tasks"></i> Keterampilan</h4>
+                        <p>Unjuk kerja membaca Al-Quran dengan tartil dan penilaian proyek "Timbangan Amal".</p>
+                    </div>
+                    
+                    <div class="asesmen-item">
+                        <h4><i class="fas fa-heart"></i> Sikap</h4>
+                        <p>Observasi sikap religius, tanggung jawab, kerja sama, dan keaktifan dalam pembelajaran.</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 25px; background-color: var(--secondary-light); border-radius: var(--radius);">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;"><i class="fas fa-redo"></i> Kegiatan Remedial & Pengayaan</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h5 style="color: var(--primary); margin-bottom: 10px;">Remedial:</h5>
+                            <p>Bimbingan intensif membaca dan menghafal surat bagi siswa yang mengalami kesulitan.</p>
+                        </div>
+                        <div>
+                            <h5 style="color: var(--primary); margin-bottom: 10px;">Pengayaan:</h5>
+                            <p>Menulis contoh amal saleh dalam kehidupan sehari-hari dan membuat poster digital.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 25px; background-color: var(--primary-light); border-radius: var(--radius);">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-link"></i> Lampiran & Sumber Belajar</h4>
+                    <p>Buku Al-Qur'an Hadis Kelas IV MI (Kurikulum Merdeka), buku Al-Qur'an dan terjemahnya, serta jurnal pembelajaran PBL dan deep learning[citation:6].</p>
+                </div>
+            </div>
+            
+            <!-- Hadis tentang Amal Jariyah -->
+            <div style="background-color: var(--light); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); margin-top: 50px; border-top: 5px solid var(--primary);">
+                <div class="arabic" style="text-align: center; margin-bottom: 20px; font-size: 1.5rem;">
+                    إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ مِنْ صَدَقَةٍ جَارِيَةٍ وَعِلْمٍ يُنْتَفَعُ بِهِ وَوَلَدٍ صَالِحٍ يَدْعُو لَهُ
+                </div>
+                <p style="text-align: center; font-style: italic; font-size: 1.1rem;">
+                    "Apabila anak Adam (manusia) telah meninggal, maka terputuslah darinya semua pahala amal kebaikannya kecuali tiga hal, yaitu sedekah jariyah, ilmu yang bermanfaat, dan anak saleh yang selalu mendoakannya." (HR. Muslim)[citation:1]
+                </p>
+                <p style="text-align: center; margin-top: 15px; color: var(--text-light);">
+                    Amal jariyah adalah amal yang pahalanya terus mengalir meskipun seseorang sudah meninggal dunia. Anak shalih yang mendoakan orangtuanya termasuk dalam amal jariyah ini[citation:8].
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MI Tahfidz Al Asyhar</h3>
+                    <p>Website pembelajaran interaktif untuk mata pelajaran Al-Qur'an Hadist kelas IV dengan tema Surat Al-Qari'ah dan Hari Kiamat.</p>
+                    <p><i class="fas fa-calendar"></i> Tahun Pelajaran: 2025/2026</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak & Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-user-graduate"></i> Nama Mahasiswa: Ahmad Syaifudin</li>
+                        <li><i class="fas fa-chalkboard-teacher"></i> Mata Pelajaran: Al-Qur'an Hadist</li>
+                        <li><i class="fas fa-school"></i> Fase/Kelas: Fase B / Kelas IV</li>
+                        <li><i class="fas fa-clock"></i> Alokasi Waktu: 2 JP (2 × 35 menit)</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#surah"><i class="fas fa-arrow-right"></i> Surat Al-Qari'ah</a></li>
+                        <li><a href="#tujuan"><i class="fas fa-arrow-right"></i> Tujuan Pembelajaran</a></li>
+                        <li><a href="#amal"><i class="fas fa-arrow-right"></i> Contoh Amal Saleh</a></li>
+                        <li><a href="#kegiatan"><i class="fas fa-arrow-right"></i> Kegiatan Pembelajaran</a></li>
+                        <li><a href="#asesmen"><i class="fas fa-arrow-right"></i> Asesmen & Penilaian</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 MI Tahfidz Al Asyhar - Pembelajaran Surat Al-Qari'ah. Semua hak dilindungi.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">Website pembelajaran ini dirancang dengan pendekatan <strong>Deep Learning</strong> dan <strong>Project Based Learning</strong>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animasi scroll untuk navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animasi saat elemen masuk ke viewport
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Terapkan animasi pada elemen yang diinginkan
+        document.querySelectorAll('.surah-verse, .amal-card, .tujuan-card, .timeline-item, .profile-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Tambahkan tahun dinamis di footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('.copyright p');
+            if (yearSpan) {
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2025', new Date().getFullYear());
+            }
+        });
+    </script>
+</body>
+</html>
